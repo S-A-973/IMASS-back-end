@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %} view products {%endblock title %}
+
+{% block content %}
+
+<table class="table bordered">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Image</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products%}
+        <tr>
+            <td>{{product.product_id}}</td>
+            <td>{{product.product_name}}</td>
+            <td>{{product.product_category}}</td>
+            <td>
+                
+                {% if product.product_img %}
+                <img src="{{ product.product_img.url }}" alt="{{ product.product_name }}" width="80">
+                {% else %}
+                No image
+                {% endif %}
+                
+              </td>
+            <td>{{product.product_price}}</td>
+            <td>{{product.product_quantity}}</td>
+            <td>{{product.product_description}}</td>
+        </tr>
+
+        {%endfor%}
+    </tbody>
+</table>
+{% endblock content %}
